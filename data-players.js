@@ -1,0 +1,939 @@
+// Planteles reales de la Liga Profesional Argentina (temporada 2026).
+// Fuente: Transfermarkt, diciembre 2026. Formato por línea:
+//   Nombre;Posición;Edad;Nacionalidad;Valor de mercado en miles de €
+// Posiciones: GK arquero, CB central, LB/RB laterales, DM volante central,
+// CM mediocampista, LM/RM volantes por banda, AM enganche, LW/RW extremos,
+// SS media punta, ST centrodelantero.
+// Para editar un plantel, modificá las líneas debajo del encabezado "#clave".
+window.PLAYERS_RAW = `
+#river
+Santiago Beltrán;GK;22;Argentina;11000
+Ezequiel Centurión;GK;29;Argentina;1200
+Lautaro Rivero;CB;23;Argentina;6000
+Lucas Martínez Quarta;CB;30;Argentina;3800
+Tobías Ramírez;CB;20;Argentina;3500
+Juan Carlos Portillo;CB;26;Argentina;3200
+Nicolás Otamendi;CB;38;Argentina;1000
+Francisco Ortega;LB;27;Argentina;7000
+Marcos Acuña;LB;35;Argentina;1000
+Facundo González;LB;20;Argentina;300
+Gonzalo Montiel;RB;29;Argentina;4500
+Giovanni González;RB;32;Uruguay;2000
+Aníbal Moreno;DM;27;Argentina;7000
+Fausto Vera;DM;26;Argentina;4500
+Lucas Silva;DM;19;Argentina;300
+Santiago Espíndola;DM;18;Argentina;0
+Tobías Andrada;CM;19;Argentina;10000
+Mauro Arambarri;CM;31;Uruguay;6000
+Lautaro Pereyra;CM;18;Argentina;700
+Thiago Almada;AM;25;Argentina;20000
+Tomás Galván;AM;26;Argentina;4000
+Juan Cruz Meza;AM;18;Argentina;1800
+Ángel Correa;SS;31;Argentina;8000
+Lucas Beltrán;ST;25;Argentina;8000
+Sebastián Driussi;ST;30;Argentina;4500
+Rafael Santos Borré;ST;31;Colombia;3500
+Agustín Ruberto;ST;20;Argentina;1700
+#boca
+Álvaro Montero;GK;31;Colombia;2500
+Leandro Brey;GK;24;Argentina;1500
+Agustín Marchesín;GK;38;Argentina;500
+Javier García;GK;39;Argentina;25
+Lautaro Di Lollo;CB;22;Argentina;7000
+Ayrton Costa;CB;27;Argentina;5000
+Facundo Herrera;CB;20;Argentina;5000
+Marco Pellegrino;CB;24;Argentina;3500
+Matías Satas;CB;18;Argentina;1000
+Nicolás Figal;CB;32;Argentina;250
+Lautaro Blanco;LB;27;Argentina;4000
+Malcom Braida;LB;29;Argentina;2500
+Leandro Lozano;RB;27;Uruguay;4000
+Dylan Gorosito;RB;20;Argentina;3500
+Milton Delgado;DM;21;Argentina;10000
+Santiago Ascacíbar;DM;29;Argentina;5500
+Leandro Paredes;DM;32;Argentina;5000
+Tomás Belmonte;DM;28;Argentina;3000
+Camilo Rey Domenech;DM;20;Argentina;1200
+Rodrigo Battaglia;DM;35;Argentina;500
+Williams Alarcón;CM;26;Chile;2800
+Juan Ramírez;CM;33;Argentina;150
+Tomás Aranda;AM;19;Argentina;12000
+Carlos Palacios;AM;26;Chile;3000
+Sebastián Villa;LW;30;Colombia;6000
+Alan Velasco;LW;24;Argentina;2800
+Leonel Flores;RW;19;Argentina;8000
+Ángel Romero;RW;34;Paraguay;300
+Miguel Merentiel;ST;30;Uruguay;4500
+Adam Bareiro;ST;30;Paraguay;3500
+Milton Giménez;ST;30;Argentina;2000
+Enner Valencia;ST;37;Ecuador;1000
+#central
+Conan Ledesma;GK;33;Argentina;1500
+Axel Werner;GK;30;Argentina;400
+Damián Fernández;GK;22;Argentina;0
+Ignacio Ovando;CB;19;Argentina;9000
+Gastón Ávila;CB;25;Argentina;3500
+Juan Giménez;CB;20;Argentina;2000
+Facundo Mallo;CB;31;Uruguay;1000
+Sebastián Zaracho;CB;27;Paraguay;600
+Juan Cruz Komar;CB;30;Argentina;500
+Luca Raffin;CB;20;Argentina;150
+Alvaro Güich;CB;17;Argentina;25
+Agustín Sández;LB;25;Paraguay;2500
+Alexis Soto;LB;33;Argentina;1200
+Emanuel Coronel;RB;29;Argentina;2700
+Ulises Ciccioli;RB;23;Argentina;400
+Elías Verón;RB;19;Argentina;100
+Franco Ibarra;DM;25;Argentina;6000
+Vicente Pizarro;DM;24;Chile;4500
+Federico Navarro;DM;26;Argentina;2000
+Alan Rodríguez;CM;26;Uruguay;2300
+Pol Fernández;CM;35;Argentina;350
+Santiago Segovia;AM;19;Argentina;225
+Jáminton Campaz;LW;26;Colombia;5500
+Giovanni Cantizano;LW;19;Argentina;3500
+Franco Cervi;LW;32;Argentina;600
+Julián Fernández;RW;22;Argentina;3800
+Ángel Di María;RW;38;Argentina;1800
+Gaspar Duarte;RW;23;Argentina;650
+Tomás Badaloni;ST;26;Argentina;4000
+Enzo Copetti;ST;30;Argentina;2200
+Marco Ruben;ST;40;Argentina;25
+#racing
+Facundo Cambeses;GK;29;Argentina;5000
+Matías Tagliamonte;GK;28;Argentina;1200
+Marco Di Césare;CB;24;Argentina;5000
+Nazareno Colombo;CB;27;Argentina;2800
+Matías Pérez;CB;27;Argentina;2700
+Mateo Martínez;CB;18;Argentina;800
+Gonzalo Escudero;CB;19;Argentina;50
+Ignacio Rodríguez;LB;24;Argentina;1200
+Alfonso Espino;LB;34;Uruguay;600
+Ezequiel Cannavo;RB;24;Argentina;3000
+Juan Barinaga;RB;26;Argentina;2800
+Leonel Pérez;DM;22;Argentina;5500
+Ulises Ortegoza;DM;29;Chile;1800
+Matías Kranevitter;DM;33;Argentina;600
+Alan Forneris;DM;21;Argentina;600
+Gastón Lodico;CM;28;Argentina;3800
+Valentín Carboni;AM;21;Argentina;7000
+Matko Miljevic;AM;25;Estados Unidos;4000
+Matías Zaracho;AM;28;Argentina;3500
+Adrián Fernández;AM;25;Argentina;700
+Alejandro Tello;AM;18;Argentina;400
+Tomás Conechny;LW;28;Argentina;2500
+Duván Vergara;LW;30;Colombia;1800
+Alberto Campo;LW;20;Ecuador;75
+Leandro Córdoba;RW;21;Argentina;300
+Adrián Martínez;ST;34;Argentina;2000
+Lautaro Díaz;ST;28;Argentina;1500
+Elías Torres;ST;25;Argentina;850
+Francisco Fraga;ST;20;Argentina;50
+#estudiantes
+Fernando Muslera;GK;40;Uruguay;700
+Fabricio Iacovich;GK;24;Argentina;500
+Rodrigo Borzone;GK;22;Argentina;0
+Tomás Palacios;CB;23;Argentina;8000
+Santiago Núñez;CB;26;Argentina;2000
+Leandro González Pírez;CB;34;Argentina;350
+Valente Pierani;CB;20;Argentina;200
+Marcos Rojo;CB;36;Argentina;125
+Ramiro Funes Mori;CB;35;Argentina;25
+Santiago Arzamendia;LB;28;Paraguay;2300
+Gastón Benedetti;LB;25;Argentina;2000
+Joaquín Pereyra;LB;21;Argentina;25
+Eros Mancuso;RB;27;Argentina;2800
+Eric Meza;RB;27;Argentina;2500
+Jalil Elías;DM;30;Siria;1800
+Gabriel Neves;DM;29;Uruguay;1300
+Ezequiel Piovi;DM;34;Argentina;800
+Alexis Castro;CM;32;Argentina;1200
+Bautista Kociubinski;CM;25;Argentina;350
+Baltasar Rodríguez;AM;23;Argentina;4000
+Miguel Monsalve;AM;22;Colombia;3500
+José Sosa;AM;41;Argentina;50
+Joaquín Tobio Burgos;LW;21;Argentina;3200
+Edwuin Cetré;LW;28;Colombia;3000
+Brian Aguirre;LW;23;Argentina;3000
+Tiago Palacios;RW;25;Uruguay;4500
+Fabricio Pérez;RW;21;Argentina;3500
+Joaquín Correa;SS;32;Argentina;1500
+Adolfo Gaich;ST;27;Argentina;1000
+Guido Carrillo;ST;35;Argentina;300
+Lucas Alario;ST;34;Argentina;250
+#indrivadavia
+Nicolás Bolcato;GK;22;Argentina;3000
+Ramiro Macagno;GK;29;Argentina;450
+Emmanuel Gómez Riga;GK;25;Argentina;100
+Sheyko Studer;CB;24;Argentina;6000
+Alejo Osella;CB;26;Argentina;1200
+Leonard Costa;CB;28;Uruguay;1000
+Iván Villalba;CB;31;Paraguay;800
+Santiago Cena;CB;21;Argentina;0
+Juan Elordi;LB;32;Argentina;400
+Matías Salvo;LB;22;Argentina;25
+Luciano Gómez;RB;30;Argentina;700
+Alex Vigo;RB;27;Argentina;600
+Ezequiel Bonifacio;RB;32;Argentina;100
+Leonel Bucca;DM;27;Argentina;700
+Stefano Moreyra;DM;25;Argentina;600
+Kevin Vázquez;DM;25;Argentina;225
+José Florentín;CM;30;Paraguay;2200
+Tomás Bottari;CM;25;Argentina;1800
+Matías Fernández;AM;25;Argentina;5000
+Gonzalo Ríos;AM;27;Argentina;2000
+Luis Sequeira;AM;23;Argentina;500
+Diego Crego;LW;29;Argentina;250
+Rodrigo Atencio;RW;24;Argentina;2000
+Matías Reali;RW;29;Argentina;1500
+Luis Díaz;RW;22;Colombia;550
+Alessandro Riep;RW;23;Argentina;350
+Maximiliano Salas;ST;29;Argentina;4000
+Álex Arce;ST;31;Paraguay;3500
+Fabrizio Sartori;ST;24;Argentina;3500
+Luciano Sábato;ST;18;Argentina;150
+Victorio Ramis;ST;32;Argentina;100
+#velez
+Facundo Sanguinetti;GK;25;Argentina;2500
+Tomás Marchiori;GK;31;Argentina;2000
+Álvaro Busso;GK;20;Argentina;100
+Thiago Silvero;CB;20;Argentina;5000
+Emanuel Mammana;CB;30;Argentina;2500
+Lisandro Magallán;CB;33;Argentina;1000
+Leo Cristaldo;CB;17;Paraguay;0
+Simón Escobar;LB;17;Argentina;4000
+Elías Gómez;LB;32;Argentina;1200
+Joaquín Vaquero;LB;23;Argentina;25
+Joaquín García;RB;25;Argentina;3000
+Jano Gordon;RB;22;Argentina;1000
+Claudio Baeza;DM;32;Chile;1200
+Lucas Robertone;CM;29;Argentina;2000
+Rodrigo Aliendro;CM;35;Argentina;325
+Diego Valdés;AM;32;Chile;2800
+Manuel Lanzini;AM;33;Argentina;900
+Luca Feler;AM;18;Argentina;700
+Matías Arias;AM;19;Argentina;50
+Juan Cruz Policella;LW;17;Argentina;500
+Matías Pellegrini;RW;26;Argentina;1700
+Álex Verón;RW;18;Argentina;1500
+Ronaldo Martínez;ST;30;Paraguay;4000
+Thiago Aguirre;ST;17;Argentina;1000
+Dilan Godoy;ST;20;Argentina;700
+#tigre
+Felipe Zenobio;GK;26;Argentina;3500
+Lautaro Morales;GK;26;Argentina;550
+Alan Barrionuevo;CB;29;Argentina;1800
+Gonzalo Requena;CB;23;Argentina;1200
+Juan Villalba;CB;20;Argentina;300
+Joaquín Laso;CB;36;Argentina;200
+Ramón Arias;CB;34;Uruguay;200
+Tomás Fernández;CB;22;Argentina;25
+Federico Álvarez;LB;32;Argentina;500
+Ángelo Marchese;LB;22;Argentina;25
+Valentín Moreno;RB;23;Argentina;1300
+Martín Garay;RB;27;Argentina;800
+Guillermo Soto;RB;32;Chile;300
+Luciano Minniti;RB;21;Argentina;0
+Bruno Leyes;DM;25;Argentina;2300
+Jabes Saralegui;CM;23;Argentina;3000
+Santiago González;CM;23;Argentina;2300
+Nicolás Dubersarsky;CM;21;Argentina;1500
+Simón Rivero;CM;23;Argentina;300
+Ignacio Peluffo;RM;20;Argentina;75
+Sebastián Medina;LM;26;Argentina;350
+Tiago Serrago;AM;22;Argentina;1700
+Gonzalo Martínez;AM;33;Argentina;500
+Santiago López;LW;20;Argentina;4000
+Ian Subiabre;RW;19;Argentina;3500
+Manuel Fernández;RW;22;Argentina;50
+Ignacio Russo;ST;26;Argentina;4000
+Mauro Méndez;ST;27;Uruguay;2200
+Jerónimo Dómina;ST;21;Argentina;1500
+Alfio Oviedo;ST;30;Paraguay;300
+#sanlorenzo
+José Devecchi;GK;31;Argentina;400
+Facundo Altamirano;GK;30;Argentina;375
+Mateo Clemente;GK;24;Argentina;0
+Gastón Hernández;CB;28;Argentina;3500
+Daniel Herrera;CB;22;Argentina;900
+Danilo Arboleda;CB;31;Colombia;800
+Emiliano Amor;CB;31;Siria;450
+Franco Lorenzon;CB;25;Argentina;225
+Guzmán Corujo;CB;30;Uruguay;200
+Alejo Córdoba;CB;22;Argentina;125
+Teo Rodríguez Pagano;LB;21;Argentina;1500
+Mathías De Ritis;LB;23;Uruguay;1000
+Ezequiel Herrera;RB;23;Argentina;2500
+Nahuel Arias;RB;21;Argentina;300
+Ignacio Perruzzi;DM;21;Argentina;2500
+Nicolás Tripichio;DM;30;Argentina;2000
+Martín Río;CM;25;Argentina;1500
+Gonzalo Abrego;CM;26;Argentina;1200
+Manuel Insaurralde;CM;27;Argentina;1000
+Mauricio Cardillo;CM;23;Argentina;450
+Juan Rattalino;CM;22;Argentina;200
+Gonzalo Alassia;CM;22;Argentina;25
+Facundo Gulli;AM;21;Argentina;2500
+Facundo Farías;AM;24;Argentina;2500
+Nahuel Barrios;LW;28;Argentina;900
+Agustín Ladstatter;RW;21;Argentina;400
+Juan Pablo Álvarez;RW;30;Argentina;250
+Ezequiel Cerutti;RW;34;Argentina;150
+Alexis Cuello;ST;26;Argentina;5000
+Rodrigo Auzmendi;ST;25;Argentina;3800
+Gustavo del Prete;ST;30;Argentina;900
+Diego Herazo;ST;30;Colombia;400
+Branco Salinardi;ST;19;Argentina;300
+#talleres
+Ezequiel Unsain;GK;31;Argentina;2000
+Santino Barbi;GK;21;Argentina;200
+Santiago Fernández;CB;21;Argentina;4500
+Román Riquelme;CB;24;Argentina;1700
+Valentín Fascendini;CB;23;Argentina;1300
+Matías Catalán;CB;34;Chile;500
+Alexandro Maidana;LB;21;Paraguay;2500
+Gabriel Báez;LB;31;Argentina;600
+Augusto Schott;RB;26;Argentina;1200
+Timoteo Chamorro;RB;20;Argentina;400
+Tomás Olmos;RB;21;Argentina;150
+Matías Galarza;DM;24;Argentina;5500
+Juan Sforza;DM;24;Argentina;1300
+Federico Fattori;DM;34;Argentina;600
+Bruno Trey;DM;20;Argentina;25
+Mateo Cáceres;CM;24;Argentina;500
+Matías Gómez;CM;21;Argentina;75
+Franco Cristaldo;AM;30;Argentina;3500
+Giovanni Baroni;AM;17;Argentina;2500
+Lautaro Ortiz;AM;18;Argentina;100
+Rick;LW;27;Brasil;2500
+Valentín Depietri;LW;26;Argentina;500
+Diego Valoyes;RW;30;Colombia;1200
+Ignacio Alastra;RW;19;Argentina;50
+Emiliano Chiavassa;RW;20;Argentina;25
+Agustín Álvarez;ST;25;Uruguay;2000
+Valentín Dávila;ST;19;Argentina;1500
+#lanus
+Nahuel Losada;GK;33;Argentina;3000
+Franco Petroli;GK;28;Argentina;1500
+José Canale;CB;30;Paraguay;2200
+Ronaldo Dejesús;CB;25;Paraguay;1300
+Gonzalo Pérez;CB;25;Uruguay;1200
+Carlos Izquierdoz;CB;38;Argentina;375
+Luciano Romero;CB;20;Argentina;100
+Sasha Marcich;LB;28;Argentina;3000
+Tomás Guidara;RB;30;Argentina;1200
+Nicolás Morgantini;RB;32;Argentina;200
+Agustín Medina;DM;20;Argentina;4000
+Agustín Cardozo;DM;29;Argentina;2500
+Felipe Peña Biafore;DM;25;Argentina;2200
+Raúl Loaiza;DM;32;Colombia;400
+Pity Rodríguez;CM;22;Argentina;175
+Facundo Sánchez;CM;21;Argentina;50
+Thiago Laplace;CM;20;Argentina;25
+Ramiro Carrera;RM;33;Argentina;1000
+Matías Sepúlveda;LM;27;Chile;1200
+Marcelino Moreno;AM;31;Argentina;4000
+Franco Watson;AM;24;Argentina;600
+Lucas Besozzi;LW;23;Argentina;350
+Eduardo Salvio;RW;36;Argentina;750
+Benjamín Acosta;RW;20;Argentina;50
+Yoshan Valois;ST;22;Colombia;3000
+Allan Wlk;ST;23;Paraguay;2500
+Gonzalo Lobos;ST;19;Paraguay;25
+#argentinos
+Brayan Cortés;GK;31;Chile;2000
+Gonzalo Siri;GK;23;Argentina;250
+Agustín Mangiaut;GK;22;Argentina;0
+Francisco Álvarez;CB;26;Argentina;5500
+Mateo Mendoza;CB;22;Argentina;2500
+Franco Vázquez;CB;21;Argentina;1500
+Franco Paredes;CB;27;Argentina;350
+Érik Godoy;CB;33;Argentina;300
+Santino Gianini;CB;18;Argentina;50
+Claudio Bravo;LB;29;Argentina;400
+Sebastián Prieto;LB;33;Argentina;275
+Alan Núñez;RB;22;Paraguay;1000
+Kevin Coronel;RB;22;Argentina;600
+Luciano Sánchez;RB;32;Argentina;50
+Kevin Gutiérrez;DM;29;Argentina;2500
+Gino Infantino;CM;23;Argentina;350
+Federico Mancuello;CM;37;Argentina;50
+Joaquín Gho;RM;23;Argentina;1800
+Hernán López Muñoz;AM;26;Argentina;5000
+Nicolás Oroz;AM;32;Argentina;1000
+Gabriel Florentín;AM;27;Argentina;500
+Facundo Carrizo;AM;19;Argentina;25
+Emiliano Viveros;LW;24;Argentina;800
+Tomás Molina;ST;31;Argentina;2500
+Facundo Jainikoski;ST;18;Argentina;2500
+Gastón Verón;ST;25;Argentina;1800
+Matías Giménez;ST;27;Argentina;1500
+Diego Porcel;ST;21;Argentina;800
+Alan Alcaraz;ST;17;Argentina;200
+Ryoga Kida;ST;21;Japón;100
+#newells
+Josué Reinatti;GK;23;Argentina;2500
+Gabriel Arias;GK;39;Chile;200
+Lautaro Giannetti;CB;33;Argentina;1200
+Oscar Salomón;CB;27;Argentina;1200
+Saúl Salcedo;CB;29;Paraguay;1000
+Ian Glavinovich;CB;25;Argentina;900
+Lucas Carrizo;CB;29;Argentina;800
+Bruno Cabrera;CB;29;Argentina;700
+Nicolás Goitea;CB;29;Argentina;300
+Jeronimo Russo;LB;21;Argentina;1000
+Martín Luciano;LB;23;Argentina;100
+Martín Ortega;RB;27;Argentina;1000
+Alejo Montero;RB;28;Argentina;600
+Franco Escobar;RB;31;Argentina;600
+Luca Regiardo;DM;20;Argentina;4000
+Valentino Acuña;DM;20;Argentina;1500
+Rodrigo Herrera;DM;26;Argentina;1500
+Marcelo Esponda;DM;23;Argentina;225
+David Sotelo;CM;23;Argentina;200
+Lucas Gómez;CM;22;Argentina;150
+Facundo Guch;AM;19;Argentina;3500
+Jerónimo Gómez Mattar;AM;18;Argentina;2000
+Alan Soñora;AM;28;Estados Unidos;300
+Fabricio Tirado;AM;22;Argentina;50
+Walter Núñez;LW;23;Argentina;900
+Thomas Rios;LW;20;Argentina;300
+Santiago Solari;RW;28;Argentina;2700
+Walter Mazzantti;RW;30;Argentina;2200
+Mateo García;RW;30;Argentina;1000
+Matías Cóccaro;ST;29;Uruguay;2000
+Ignacio Ramírez;ST;29;Uruguay;1200
+Francisco Scarpeccio;ST;20;Argentina;150
+#platense
+Juan Pablo Cozzani;GK;28;Argentina;3500
+Nicolás Sumavil;GK;27;Argentina;400
+Brian Bustos;GK;30;Argentina;375
+Ignacio Vázquez;CB;29;Argentina;2500
+Eugenio Raggio;CB;25;Argentina;1000
+Santiago Quirós;CB;23;Argentina;600
+Mateo Mendía;CB;22;Argentina;300
+Gonzalo Goñi;CB;28;Argentina;300
+Victor Cuesta;CB;38;Argentina;200
+Tomás Silva;LB;23;Argentina;2000
+Celías Ingenthron;LB;18;Argentina;125
+Juan Ignacio Saborido;RB;28;Argentina;1500
+Agustín Lagos;RB;25;Argentina;500
+Fabricio López;RB;24;Argentina;400
+Maximiliano Amarfil;DM;25;Argentina;2000
+Iván Gómez;DM;29;Argentina;1000
+Felipe Bussio;DM;22;Argentina;400
+Pablo Ferreira;CM;22;Argentina;2000
+Martín Barrios;CM;27;Uruguay;750
+Santiago Dalmasso;CM;22;Argentina;100
+Franco Zapiola;AM;25;Argentina;2500
+Leonardo Heredia;AM;30;Argentina;1000
+Gastón Togni;LW;29;Argentina;1700
+Bautista Merlini;LW;31;Argentina;400
+Franco Minerva;LW;20;Argentina;350
+Guido Mainero;RW;31;Argentina;2000
+Nicolás Retamar;RW;27;Argentina;1200
+Juan Carlos Gauto;RW;22;Argentina;1000
+Manuel Tucker;RW;22;Argentina;50
+Tomás Nasif;ST;22;Argentina;1200
+Nicolás López;ST;33;Uruguay;800
+Gonzalo Lencina;ST;29;Argentina;600
+Augusto Lotti;ST;30;Argentina;500
+Héctor Bobadilla;ST;25;Paraguay;450
+Luciano Giménez;ST;26;Argentina;300
+Bruno Sepúlveda;ST;34;Argentina;225
+#independiente
+Santiago Mele;GK;29;Uruguay;2000
+Rodrigo Rey;GK;35;Argentina;1000
+Joaquín Blázquez;GK;25;Argentina;150
+Juan Miguel Arrayago;CB;18;Argentina;2000
+Sebastián Valdez;CB;31;Argentina;1500
+Franco Calderón;CB;28;Argentina;1200
+Juan Fedorco;CB;26;Argentina;700
+Facundo Zabala;LB;27;Argentina;1800
+Nahuel Banegas;LB;30;Argentina;750
+Jonathan De Irastorza;LB;21;Argentina;125
+Santiago Arias;RB;34;Colombia;1200
+Leonardo Godoy;RB;31;Argentina;1000
+David Martínez;DM;22;Argentina;1200
+Iván Marcone;DM;36;Argentina;400
+Joel Medina;CM;19;Argentina;50
+Lautaro Millán;AM;21;Chile;2500
+Mateo Pérez Curci;AM;20;Argentina;2500
+Luciano Cabral;AM;31;Chile;750
+Tomás Parmo;AM;18;Argentina;0
+Matías Abaldo;LW;22;Uruguay;5000
+Josias Palais;LW;20;Argentina;300
+Rodrigo Márquez;LW;24;Argentina;100
+Santiago Montiel;RW;26;Argentina;4000
+Maximiliano Meza;RW;33;Argentina;700
+Imanol Machuca;RW;26;Malasia;0
+Iván Morales;ST;27;Chile;1500
+Chimy Ávila;ST;32;Argentina;1000
+Felipe Tempone;ST;20;Argentina;100
+Nahuel Junco;ST;21;Argentina;0
+#defensa
+Matías Borgogno;GK;28;Argentina;2800
+Lautaro Amadé;GK;26;Argentina;300
+Damián Fernández;CB;25;Argentina;1800
+David Martínez;CB;28;Paraguay;900
+Ezequiel Burdín;CB;22;Uruguay;800
+Samuel Lucero;CB;21;Argentina;250
+Nazareno Roselli;CB;20;Argentina;150
+Fernando Román;LB;28;Paraguay;450
+Máximo Rodríguez;LB;21;Argentina;150
+Demián Domínguez;LB;20;Argentina;25
+Ayrton Portillo;RB;26;Argentina;1000
+Lucas Souto;RB;28;Argentina;400
+Valentín Loza;RB;19;Argentina;175
+Julián López;DM;26;Argentina;650
+Santiago Sosa;CM;21;Argentina;4000
+César Pérez;CM;24;Chile;3000
+Aarón Molinas;AM;26;Argentina;3200
+David Barbona;AM;31;Argentina;450
+Mateo Aguiar;AM;19;Argentina;225
+Nicolás Palavecino;AM;23;Argentina;150
+Jeremías Lucco;AM;21;Argentina;150
+Maximiliano Porcel;AM;20;Argentina;75
+Juan Gutiérrez;LW;24;Uruguay;2000
+Domingo Blanco;RW;31;Argentina;1000
+Facundo Altamira;RW;25;Argentina;550
+Agustín Hausch;RW;23;Argentina;400
+Tiziano Perrotta;ST;20;Argentina;3500
+Tomás Pérez;ST;20;Argentina;300
+Leandro Fernández;ST;35;Argentina;300
+#gimnasialp
+Nelson Insfrán;GK;31;Argentina;2000
+Harlen Castillo;GK;33;Colombia;350
+Julián Kadijevic;GK;22;Argentina;50
+Renzo Giampaoli;CB;26;Argentina;1500
+Enzo Martínez;CB;28;Uruguay;1500
+Juan Cortazzo;CB;21;Argentina;400
+Gonzalo Errecalde;CB;26;Argentina;175
+Germán Conti;CB;32;Argentina;150
+Pedro Silva Torrejón;LB;29;Argentina;1200
+Matías Melluso;LB;28;Argentina;200
+Alexis Steimbach;RB;24;Argentina;2200
+Bautista Barros Schelotto;RB;26;Argentina;350
+Fabricio Corbalán;RB;23;Argentina;75
+Nicolás Barros Schelotto;DM;20;Argentina;6000
+Ignacio Miramón;DM;23;Argentina;2500
+Mateo Seoane;DM;22;Argentina;700
+Facundo Di Biasi;DM;21;Argentina;300
+Pablo Aguiar;DM;20;Paraguay;75
+Augusto Max;CM;34;Argentina;100
+Nacho Fernández;AM;36;Argentina;225
+Juan Pérez;AM;22;Colombia;150
+Leandro Mamut;AM;22;Argentina;50
+Santiago Villarreal;AM;21;Argentina;50
+Jeremías Merlo;LW;20;Argentina;700
+Lucas Janson;LW;32;Argentina;200
+Manuel Panaro;RW;23;Argentina;1800
+Maximiliano Zalazar;RW;25;Argentina;375
+Franco Torres;RW;27;Argentina;300
+Marcelo Torres;ST;29;Argentina;2800
+Agustín Auzmendi;ST;29;Argentina;1800
+Agustín Colazo;ST;26;Argentina;350
+#belgrano
+Thiago Cardozo;GK;30;Uruguay;3200
+Manuel Vicentini;GK;36;Argentina;75
+Matías Daniele;GK;22;Argentina;0
+Alexis Maldonado;CB;29;Argentina;1000
+Leonardo Morales;CB;35;Argentina;600
+Federico Ricca;CB;32;Uruguay;550
+Lisandro López;CB;37;Argentina;300
+Álvaro Ocampo;CB;22;Argentina;75
+Adrián Spörle;LB;31;Argentina;300
+Alcides Benítez;RB;24;Paraguay;1500
+Agustín Falcón;RB;21;Argentina;100
+Santiago Longo;DM;28;Argentina;2000
+Adrián Sánchez;CM;27;Argentina;3000
+Marcos Ortiz;CM;17;Argentina;25
+Juan Velázquez;LM;22;Argentina;1700
+Lucas Zelarayán;AM;34;Armenia;2800
+Ramiro Hernandes;AM;22;Argentina;2000
+Francisco González Metilli;AM;29;Argentina;2000
+Franco Vázquez;AM;37;Argentina;600
+Ramiro Tulián;AM;18;Argentina;50
+Gonzalo Zelarayán;AM;22;Argentina;25
+Emiliano Rigoni;RW;33;Argentina;1000
+Agustín Melano;RW;22;Argentina;0
+Nicolás Fernández;ST;30;Argentina;3000
+Lucas Passerini;ST;32;Argentina;1500
+Lautaro Gutiérrez;ST;20;Argentina;250
+#huracan
+Sebastián Meza;GK;26;Argentina;450
+Hernán Galíndez;GK;39;Ecuador;300
+Nazareno Durán;GK;22;Argentina;0
+Máximo Palazzo;CB;21;Argentina;2000
+Hugo Nervo;CB;35;Argentina;225
+Fabio Pereyra;CB;36;Argentina;150
+Daniel Zabala;CB;23;Argentina;100
+César Ibáñez;LB;27;Argentina;2500
+Leandro Lescano;LB;23;Argentina;175
+Lucas Blondel;RB;30;Suiza;1500
+Federico Vera;RB;28;Argentina;750
+Ignacio Campo;RB;21;Argentina;300
+Rodrigo Fernández Cedrés;DM;30;Uruguay;600
+Emmanuel Ojeda;DM;29;Argentina;600
+Lautaro Mora;DM;21;Argentina;25
+Leonardo Gil;CM;35;Chile;375
+Facundo Kalinger;RM;21;Argentina;1500
+Santiago Luján;RM;24;Argentina;100
+Facundo Waller;LM;29;Uruguay;1500
+Thaiel Peralta;AM;18;Argentina;1000
+Óscar Romero;AM;34;Paraguay;450
+Óscar Cortés;LW;23;Colombia;3000
+Juan Bisanz;RW;25;Argentina;1500
+Tomás Uribe;RW;19;Argentina;100
+Jordy Caicedo;ST;29;Ecuador;2000
+Bruno Barticciotto;ST;25;Chile;1500
+Ignacio Pussetto;ST;30;Argentina;1300
+#gimnasiamza
+Lautaro Petruchi;GK;28;Argentina;150
+César Rigamonti;GK;39;Argentina;50
+Imanol González;CB;28;Argentina;700
+Germán Guiffrey;CB;28;Argentina;400
+Diego Mondino;CB;32;Argentina;300
+Ezequiel Muñoz;CB;36;Argentina;75
+Lautaro Carrera;CB;23;Argentina;75
+Gerónimo Patritti;CB;23;Argentina;25
+Matías Recalde;LB;29;Argentina;600
+Franco Saavedra;LB;23;Argentina;350
+Luciano Paredes;RB;24;Argentina;450
+Juan Franco;RB;34;Paraguay;125
+Ismael Cortéz;RB;26;Argentina;125
+Fermín Antonini;DM;29;Argentina;300
+Martín Úbeda;DM;22;Argentina;50
+Tomás O'Connor;CM;22;Argentina;700
+Julián Ceballos;CM;22;Argentina;450
+Nahuel Barboza;CM;27;Argentina;150
+Tomás Ortiz;CM;26;Argentina;125
+Esteban Fernández;AM;24;Argentina;1000
+Matías Vargas;LW;29;Argentina;3500
+Facundo Lencioni;LW;25;Argentina;3500
+Blas Armoa;LW;26;Paraguay;350
+Brian Andrada;LW;29;Argentina;150
+Ulises Sánchez;RW;28;Argentina;1300
+Luciano Cingolani;RW;25;Argentina;250
+Ignacio Sabatini;RW;27;Argentina;175
+Nicolás Romano;SS;27;Argentina;100
+Agustín Módica;ST;23;Italia;5500
+Santiago Rodríguez;ST;29;Argentina;600
+Valentino Simoni;ST;22;Argentina;350
+#barracas
+Marcelo Miño;GK;29;Argentina;800
+Juan Espínola;GK;32;Paraguay;700
+Juan Pablo Insúa;GK;21;Argentina;0
+Kevin Jappert;CB;22;Argentina;3200
+Nicolás Demartini;CB;27;Argentina;1000
+Nicolás Capraro;CB;28;Argentina;750
+Yonatthan Rak;CB;33;Uruguay;200
+Fernando Tobio;CB;37;Argentina;125
+Gastón Campi;CB;35;Argentina;125
+Rodrigo Insúa;LB;28;Argentina;2000
+Elías Pereyra;LB;27;Argentina;400
+Damián Martínez;RB;36;Argentina;100
+Rafael Barrios;RB;33;Argentina;75
+Esteban Rolón;DM;31;Argentina;275
+Yeison Gordillo;DM;34;Colombia;100
+Dardo Miloc;DM;36;Argentina;75
+Carlos Arce;DM;36;Argentina;25
+Iván Guaraz;CM;21;Argentina;250
+Maximiliano Puig;CM;26;Argentina;25
+Tomás Porra;AM;22;Argentina;2500
+Gonzalo Maroni;AM;27;Argentina;2000
+Iván Tapia;AM;28;Argentina;1200
+Rodrigo Bogarín;AM;29;Paraguay;350
+Manuel Duarte;AM;25;Argentina;200
+Tomás Lavezzi;AM;21;Argentina;100
+Norberto Briasco;RW;30;Armenia;200
+Enzo Taborda;RW;21;Argentina;100
+Facundo Bruera;ST;28;Argentina;1800
+Gonzalo Morales;ST;23;Argentina;900
+Jhonatan Candia;ST;31;Uruguay;700
+Nicolás Orsini;ST;32;Argentina;250
+Juan Barbieri;ST;30;Argentina;175
+Wilfredo Rivera;ST;23;Puerto Rico;100
+Lucas Gamba;ST;39;Argentina;50
+#instituto
+Marcos Ledesma;GK;30;Argentina;1000
+Emanuel Sittaro;GK;27;Argentina;25
+Fernando Alarcón;CB;32;Argentina;1300
+Leonel Mosevich;CB;29;Argentina;750
+Jonatan Galván;CB;34;Argentina;325
+Agustín Massaccesi;CB;24;Argentina;200
+Agustín Bravo;CB;25;Argentina;50
+Diego Sosa;LB;29;Argentina;800
+Andrés Meli;LB;26;Argentina;350
+Giuliano Cerato;RB;28;Argentina;1200
+Hernán de la Fuente;RB;29;Argentina;300
+Gustavo Abregú;DM;29;Argentina;600
+Juan Ignacio Méndez;DM;29;Argentina;400
+Joaquín Medina;DM;21;Argentina;0
+Wílder Viera;CM;24;Paraguay;750
+Franco Moyano;CM;29;Argentina;700
+Alex Luna;AM;22;Argentina;6000
+Matías Gallardo;AM;23;Argentina;1000
+Jeremías Lázaro;AM;22;Argentina;200
+Jonás Acevedo;LW;29;Argentina;450
+Luca Rafaelli;LW;18;Argentina;400
+Jhon Córdoba;RW;26;Colombia;1200
+Lucas Sanseviero;RW;26;Uruguay;650
+Matías Tissera;ST;30;Argentina;600
+Nicolás Guerra;ST;27;Chile;400
+Facundo Suárez;ST;32;Argentina;400
+Matías Fonseca;ST;25;Uruguay;350
+#union
+Matías Mansilla;GK;30;Argentina;2500
+Federico Gomes Gerth;GK;22;Argentina;100
+Lucas Meuli;GK;25;Argentina;0
+Juan Pablo Ludueña;CB;23;Argentina;2500
+Matías Rocha;CB;25;Uruguay;400
+Tomas Fagioli;CB;21;Argentina;75
+Lucas Ayala;LB;19;Argentina;800
+Bruno Pittón;LB;33;Argentina;250
+Lautaro Vargas;RB;21;Argentina;3500
+Juan Pintado;RB;29;Uruguay;1000
+Tobías Rubio;RB;22;Argentina;300
+Joaquín Mosqueira;DM;22;Argentina;1200
+Emilio Giaccone;CM;21;Argentina;200
+Lucas Menossi;CM;34;Argentina;125
+Brahian Cuello;RM;29;Argentina;700
+Augusto Solari;RM;34;Argentina;125
+Julián Palacios;AM;27;Argentina;2500
+Mauro Luna Diale;AM;27;Argentina;450
+Ignacio Malcorra;AM;39;Argentina;250
+Santiago Grella;AM;21;Argentina;25
+Franco Fragapane;LW;33;Argentina;300
+Misael Aguirre;RW;19;Argentina;350
+Marcelo Estigarribia;ST;31;Argentina;1000
+Eric Ramírez;ST;30;Argentina;600
+Cristian Tarragona;ST;35;Argentina;200
+Valentín Cerrudo;ST;20;Argentina;25
+#tucuman
+Luis Ingolotti;GK;26;Argentina;2000
+Tomás Durso;GK;27;Argentina;500
+Patricio Albornoz;GK;26;Argentina;0
+Clever Ferreira;CB;23;Paraguay;2500
+Luciano Vallejo;CB;22;Argentina;900
+Gianluca Ferrari;CB;29;Argentina;350
+Gastón Suso;CB;35;Argentina;275
+Juan Gabriel Rodríguez;CB;32;Argentina;250
+Ignacio Galván;LB;24;Argentina;500
+Juan Infante;LB;30;Argentina;400
+Ramiro Paunero;LB;21;Argentina;25
+Maximiliano Villa;RB;29;Uruguay;375
+Leonel Di Plácido;RB;32;Argentina;200
+Moisés Brandán;RB;26;Argentina;75
+Leonel Vega;DM;22;Argentina;1000
+Kevin Ortiz;DM;26;Argentina;1000
+Julián Fernández;DM;31;Argentina;400
+Ezequiel Ham;CM;32;Siria;500
+Ezequiel Godoy;CM;23;Argentina;0
+Renzo Tesuri;RM;30;Argentina;1000
+Gabriel Compagnucci;RM;35;Argentina;125
+Lautaro Godoy;AM;23;Argentina;1200
+Martín Benítez;AM;32;Argentina;400
+Franco Nicola;LW;24;Uruguay;650
+Nicolás Laméndola;RW;28;Argentina;1500
+Facundo Pimienta;RW;23;Argentina;25
+Leandro Díaz;ST;34;Argentina;400
+Ramiro Ruiz Rodríguez;ST;26;Argentina;400
+Gabriel Abeldaño;ST;21;Argentina;225
+Alexis Canelo;ST;34;Argentina;150
+Manuel Brondo;ST;24;Argentina;25
+#sarmiento
+Thyago Ayala;GK;25;Argentina;700
+Iván Arboleda;GK;30;Colombia;300
+Renzo Orihuela;CB;25;Uruguay;800
+Lucas Suárez;CB;31;Argentina;400
+Ulises Giménez;CB;20;Argentina;225
+Gastón Arturia;CB;27;Argentina;200
+Agustín Seyral;CB;21;Argentina;150
+Juan Manuel Insaurralde;CB;42;Argentina;75
+Joel Godoy;LB;21;Argentina;600
+Gabriel Díaz;LB;26;Argentina;450
+Nicolás Pasquini;LB;35;Argentina;150
+Thiago Santamaría;RB;23;Argentina;800
+Juan Manuel Cabrera;RB;26;Argentina;150
+Jeremías Vallejos;RB;23;Argentina;50
+Manuel García;DM;27;Argentina;500
+Agustín Nadruz;DM;30;Uruguay;500
+Carlos Villalba;DM;28;Argentina;450
+Elián Giménez;DM;22;Argentina;400
+Mauricio Martínez;DM;33;Argentina;375
+Cristian Zabala;CM;28;Argentina;900
+Santiago Salle;RM;22;Argentina;1200
+Julián Mavilla;AM;26;Argentina;1300
+Osmar Giménez;AM;19;Paraguay;500
+Gastón González;LW;25;Argentina;900
+Yair Arismendi;LW;28;Argentina;175
+Jhon Rentería;RW;21;Colombia;500
+Julián Contrera;RW;23;Argentina;500
+Junior Marabel;ST;28;Paraguay;3000
+Jonathan Herrera;ST;35;Argentina;300
+Pablo Magnin;ST;36;Argentina;100
+Diego Churín;ST;37;Argentina;75
+Brandon Márquez;ST;21;Argentina;25
+#banfield
+Gino Santilli;GK;25;Argentina;800
+Diego Rodríguez;GK;37;Argentina;200
+Joaquín Molina;GK;22;Argentina;0
+Nicolás Meriano;CB;26;Argentina;700
+Renzo Malanca;CB;23;Argentina;650
+Brandon Oviedo;CB;21;Argentina;300
+Santiago Daniele;CB;21;Argentina;225
+Nehuén Paz;CB;33;Argentina;175
+Ignacio Abraham;LB;28;Siria;1500
+Lautaro Cano;LB;24;Argentina;250
+Juan Luis Alfaro;RB;27;Argentina;200
+Lautaro Ríos;DM;26;Argentina;450
+Ignacio Pais;CM;26;Argentina;800
+Santiago Esquivel;CM;22;Argentina;350
+Lautaro Villegas;CM;22;Argentina;325
+Lucas Palavecino;CM;23;Argentina;25
+Santiago López García;RM;29;Argentina;1800
+Tomás Adoryán;RM;25;Armenia;350
+Neyder Moreno;AM;29;Colombia;450
+Lautaro Gómez;AM;23;Argentina;400
+Favio Álvarez;AM;33;Argentina;50
+Manuel Arteaga;AM;27;Colombia;0
+Lisandro Piñero;LW;19;Argentina;400
+David Zalazar;LW;24;Argentina;300
+Federico Medina;RW;22;Argentina;200
+Thomas Rodríguez;RW;30;Chile;100
+Adrián Balboa;ST;32;Uruguay;500
+Alexander Machado;ST;24;Uruguay;400
+Federico Anselmo;ST;32;Argentina;100
+Matías Hernández;ST;21;Argentina;50
+Jeremías Acosta;ST;18;Argentina;25
+#riestra
+Ignacio Arce;GK;34;Argentina;800
+Marino Arzamendia;GK;28;Paraguay;200
+Iván López;GK;30;Argentina;0
+Facundo Miño;CB;27;Argentina;900
+Cristian Paz;CB;31;Argentina;500
+Juan Randazzo;CB;32;Argentina;300
+Ignacio Gariglio;CB;28;Argentina;275
+Carlos Quintana;CB;38;Argentina;75
+Eric Tovo;CB;34;Argentina;50
+Yeison Murillo;CB;33;Colombia;25
+Pedro Ramírez;LB;26;Argentina;800
+Rodrigo Gallo;LB;26;Argentina;250
+Mariano Bracamonte;RB;27;Argentina;500
+Nicolás Sansotre;RB;33;Argentina;300
+Nicolás Watson;DM;28;Argentina;600
+Yonatan Goitía;DM;32;Argentina;325
+Pablo Monje;CM;29;Argentina;600
+Milton Céliz;CM;34;Argentina;200
+Braian Sánchez;AM;33;Argentina;100
+Mauro Smarra;AM;27;Argentina;100
+Thiago Lauro;AM;21;Argentina;10
+Gonzalo Bravo;AM;36;Argentina;0
+Ángel Almada;LW;26;Argentina;200
+Ángel Stringa;LW;30;Argentina;100
+Gabriel Obredor;RW;29;Argentina;175
+Alexander Díaz;ST;26;Argentina;1200
+Antony Alonso;ST;28;Uruguay;1000
+Tomás González;ST;23;Argentina;500
+Nicolás Benegas;ST;30;Argentina;450
+Agustín Graneros;ST;30;Argentina;450
+Gonzalo Flores;ST;24;Argentina;200
+#centralcba
+Alan Aguerre;GK;36;Argentina;175
+Javier Vallejos;GK;23;Argentina;75
+Alejandro Maciel;CB;29;Argentina;900
+Facundo Mansilla;CB;27;Argentina;600
+Felipe Aguilar;CB;33;Colombia;200
+Yuri Casermeiro;CB;24;Argentina;175
+Juan Pablo Pignani;CB;25;Argentina;125
+Nicolás Garrido;CB;21;Argentina;50
+Lucas Bernabéu;CB;22;Argentina;0
+Darío Cáceres;LB;28;Paraguay;200
+Leonardo Marchi;LB;30;Argentina;25
+Santiago Moyano;RB;29;Argentina;600
+Fernando Martínez;RB;26;Argentina;400
+José Gómez;RB;26;Argentina;150
+Matías Vera;DM;31;Argentina;700
+Tiago Cravero;DM;24;Argentina;250
+Tiziano Ramirez;DM;18;Argentina;50
+Lucas González;CM;26;Argentina;1300
+Fernando Juárez;CM;28;Argentina;600
+Juan Cardozo;CM;22;Paraguay;200
+Marco Iacobellis;AM;26;Argentina;700
+Horacio Tijanovich;LW;30;Argentina;250
+Joaquín Flores;LW;21;Argentina;50
+Diego Barrera;RW;22;Argentina;800
+Leonardo Sequeira;RW;31;Argentina;350
+Lautaro Amarelle;RW;19;Argentina;0
+Ezequiel Naya;ST;25;Argentina;400
+Michael Santos;ST;33;Uruguay;350
+Lucas Varaldo;ST;24;Argentina;250
+Alan Daian Laprida;ST;22;Argentina;100
+Martín Cuitiño;ST;21;Argentina;50
+#aldosivi
+Lucas Acosta;GK;31;Argentina;600
+Ignacio Chicco;GK;30;Argentina;250
+Sebastián Moyano;GK;36;Argentina;75
+Nicolás Zalazar;CB;29;Argentina;800
+Joaquín Pombo;CB;25;Argentina;450
+Santiago Moya;CB;23;Argentina;300
+Néstor Breitenbruch;CB;31;Argentina;250
+Leonardo Sigali;CB;39;Argentina;50
+Federico Laurelli;CB;22;Argentina;25
+Braian Cufré;LB;29;Argentina;1000
+Lucas Rodríguez;LB;33;Argentina;175
+Mateo Vales;LB;19;Argentina;50
+Rodrigo González;RB;26;Argentina;375
+Elías López;RB;26;Argentina;225
+Nicolás Linares;DM;30;Argentina;400
+Roberto Bochi;DM;39;Argentina;25
+Francisco Perruzzi;CM;25;Argentina;200
+Federico Gino;CM;33;Uruguay;150
+Martín García;CM;21;Argentina;150
+Lucas Castro;AM;37;Argentina;125
+Lautaro Chávez;AM;25;Argentina;50
+Nico Gaitán;AM;38;Argentina;50
+Matías Godoy;LW;24;Argentina;450
+Alan Sosa;LW;23;Argentina;450
+Agustín Palavecino;LW;23;Argentina;250
+Felipe Anso;LW;19;Argentina;50
+Tomás Fernández;RW;28;Argentina;325
+Natanael Guzmán;RW;27;Argentina;175
+Andrés Vombergar;ST;32;Eslovenia;2000
+Nicolás Cordero;ST;27;Argentina;300
+Bautista Dadín;ST;20;Argentina;250
+Andrés Chávez;ST;35;Argentina;50
+#estudiantesrc
+Lucas Bruera;GK;29;Argentina;900
+Agustín Lastra;GK;25;Argentina;200
+Lautaro Herrera;GK;21;Argentina;25
+Francisco Gualtieri;GK;23;Argentina;0
+Agustín Quiroga;CB;24;Argentina;300
+Juan Antonini;CB;27;Argentina;250
+Matías Valenti;CB;24;Argentina;200
+Gonzalo Maffini;CB;33;Argentina;150
+Sergio Ojeda;CB;34;Argentina;50
+Lucas Baños;CB;21;Argentina;0
+Facundo Cobos;LB;33;Argentina;150
+Fernando Rodríguez;LB;26;Argentina;75
+Gonzalo González;RB;23;Argentina;325
+Valentín Fenoglio;RB;23;Argentina;200
+Raúl Lozano;RB;29;Argentina;200
+Matías Ruiz Díaz;RB;30;Argentina;175
+Siro Rosané;DM;26;Argentina;600
+Alejandro Cabrera;DM;34;Argentina;250
+Nicolás Talpone;RM;30;Argentina;275
+Gabriel Alanís;LM;32;Argentina;350
+Tomás González;AM;28;Argentina;450
+Francesco Lo Celso;AM;26;Argentina;25
+Mauro Valiente;LW;26;Argentina;175
+Ibrahim Hesar;LW;33;Siria;100
+Juan Chala;RW;22;Colombia;300
+Juan Garro;RW;34;Argentina;100
+Mateo Bajamich;ST;27;Argentina;600
+Martín Garnerone;ST;28;Argentina;350
+Lucas González;ST;29;Argentina;200
+Yeison Moreno;ST;29;Colombia;200
+Javier Ferreira;ST;34;Paraguay;50
+`;
