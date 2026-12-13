@@ -36,7 +36,7 @@ h3 { font-size: 16px; color: var(--muted); font-weight: 600; text-transform: upp
 /* ---- Layout ---- */
 .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px; padding: 10px 18px; background: #0b1015; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-.crest { width: 34px; height: 34px; border-radius: 50%; display: inline-grid; vertical-align: middle; text-shadow: 0 0 3px rgba(0,0,0,.55), 0 0 1px rgba(0,0,0,.8); place-items: center; font-size: 11px; font-weight: 800; flex-shrink: 0; border: 2px solid rgba(255,255,255,.25); }
+.crest { position: relative; overflow: hidden; width: 34px; height: 34px; border-radius: 50%; display: inline-grid; vertical-align: middle; text-shadow: 0 0 3px rgba(0,0,0,.55), 0 0 1px rgba(0,0,0,.8); place-items: center; font-size: 11px; font-weight: 800; flex-shrink: 0; border: 2px solid rgba(255,255,255,.25); }
 .crest.lg { width: 56px; height: 56px; font-size: 15px; }
 .crest.sm { width: 24px; height: 24px; font-size: 8px; border-width: 1px; }
 .topinfo { display: flex; gap: 18px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }
@@ -138,3 +138,13 @@ tr.me { background: rgba(76, 195, 138, .12); }
   .score { font-size: 34px; }
   .hide-sm { display: none; }
 }
+
+.crest img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 2px; opacity: 0; }
+.crest.ok { background: transparent !important; color: transparent; border-color: transparent; border-radius: 0; text-shadow: none; }
+.crest.ok img { opacity: 1; }
+.crest.lg img { padding: 4px; }
+.group-title { max-width: 1280px; margin: 18px auto 0; padding: 0 18px; }
+.card.current { border-color: var(--accent); }
+.grid > .card { min-width: 0; }
+table.cup td { white-space: normal; }
+table.cup td.num { white-space: nowrap; width: 1%; }

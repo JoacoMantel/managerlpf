@@ -1,10 +1,16 @@
 # ⚽ Manager LPF
 
-Juego de manager de fútbol de la **Liga Profesional Argentina**, con los 30 clubes, sus estadios y planteles reales de la temporada 2026. Funciona completo en el navegador: no necesita servidor, base de datos ni instalación.
+Juego de manager de fútbol argentino con los 66 clubes de la **Liga Profesional** y la **Primera Nacional**, sus estadios, escudos y planteles reales de la temporada 2026. Funciona completo en el navegador: no necesita servidor, base de datos ni instalación.
 
 ## Qué tiene
 
-- **Liga y calendario**: 30 equipos, todos contra todos (29 fechas), tabla de posiciones, goleadores, asistencias y mejores promedios.
+- **Dos divisiones**: Liga Profesional (30 equipos) y Primera Nacional (36), con 2 ascensos y 2 descensos por temporada. Podés arrancar en cualquiera de las dos.
+- **Copa Argentina**: 64 equipos, eliminación directa, penales y premios por ronda.
+- **Sponsors**: elegí entre ofertas de sponsor de camiseta (fijo alto, premios por victoria o premio por objetivo) y vendé el nombre del estadio.
+- **Estadio**: precio de la entrada y ampliaciones de tribunas.
+- **Cuerpo técnico**: ayudante de campo, preparador físico, médico y jefe de scouting, con niveles del 1 al 5.
+- **Inferiores**: invertí en la cantera; cada temporada llega una camada de juveniles y elegís a quién subir.
+- **Tablas e historial**: posiciones, goleadores, asistencias, mejores promedios y campeones de cada temporada.
 - **Plantel y táctica**: 7 formaciones, mentalidad (defensiva / equilibrada / ofensiva), alineación en una cancha interactiva y alineación automática. Los jugadores rinden menos fuera de su puesto.
 - **Partidos**: simulación con goles, asistencias, tarjetas, lesiones, posesión, remates y puntajes por jugador. Tu partido se ve minuto a minuto.
 - **Fichajes**: buscador de todos los jugadores de la liga con filtros, ofertas, jugadores libres, lista de venta, ofertas de otros clubes por tus jugadores y mercado activo entre los clubes de la IA.
@@ -35,21 +41,23 @@ Abrí `index.html` en el navegador, o publicalo con GitHub Pages para jugar desd
 
 ## Estructura
 
+Todos los archivos van sueltos en la raíz del repo:
+
 ```
-index.html            página principal
-css/style.css         estilos
-js/data-clubs.js      clubes: nombre, estadio, ciudad, capacidad, colores, reputación
-js/data-players.js    planteles: nombre;posición;edad;nacionalidad;valor (miles de €)
-js/game.js            motor: valoraciones, fixture, simulación, mercado, finanzas, guardado
-js/ui.js              interfaz y navegación
+index.html        página principal
+style.css         estilos
+data-clubs.js     clubes: división, nombre, estadio, ciudad, capacidad, colores, reputación, código de Transfermarkt
+data-players.js   planteles: nombre;posición;edad;nacionalidad;valor (miles de €)
+game.js           motor: divisiones, copa, simulación, mercado, finanzas, sponsors, cuerpo técnico, inferiores, guardado
+ui.js             interfaz y navegación
 ```
 
 ## Editar datos
 
-- **Jugadores**: en `js/data-players.js`, cada club empieza con `#clave` (por ejemplo `#boca`) y sigue una línea por jugador. Para sumar, sacar o mover jugadores, editá esas líneas. La media del jugador se calcula a partir del valor de mercado y la edad.
-- **Clubes y estadios**: en `js/data-clubs.js`. Las capacidades de los estadios son aproximadas.
+- **Jugadores**: en `data-players.js`, cada club empieza con `#clave` (por ejemplo `#boca`) y sigue una línea por jugador. Para sumar, sacar o mover jugadores, editá esas líneas. La media del jugador se calcula a partir del valor de mercado y la edad.
+- **Clubes y estadios**: en `data-clubs.js`. Las capacidades de los estadios son aproximadas.
 - Los cambios en los datos se aplican al **empezar una partida nueva**; las partidas guardadas conservan sus datos.
 
 ## Datos
 
-Planteles tomados de Transfermarkt (diciembre de 2026). Los nombres reales de clubes y jugadores son para uso personal o entre amigos; si algún día lo publicás de forma comercial, hacen falta licencias.
+Planteles y escudos de Transfermarkt (diciembre de 2026). Las marcas de los sponsors son inventadas. Los nombres reales de clubes y jugadores son para uso personal o entre amigos; si algún día lo publicás de forma comercial, hacen falta licencias.
