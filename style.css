@@ -49,8 +49,8 @@ h3 { font-size: 16px; color: var(--muted); font-weight: 600; text-transform: upp
 main { padding: 18px; max-width: 1280px; margin: 0 auto; }
 
 .grid { display: grid; gap: 16px; }
-.grid.two { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
-.grid.three { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
+.grid.three { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .between { justify-content: space-between; }
@@ -148,3 +148,14 @@ tr.me { background: rgba(76, 195, 138, .12); }
 .grid > .card { min-width: 0; }
 table.cup td { white-space: normal; }
 table.cup td.num { white-space: nowrap; width: 1%; }
+
+.stadium-svg { width: 100%; height: auto; display: block; margin: 8px 0; }
+.svg-label { fill: var(--text); font-size: 11px; font-weight: 700; paint-order: stroke; stroke: #0008; stroke-width: 3px; }
+.svg-sub.svg-on { fill: #fffc; paint-order: stroke; stroke: #0008; stroke-width: 3px; }
+.svg-sub { fill: var(--muted); font-size: 10px; }
+.work { background: var(--panel-2); border: 1px solid var(--warn); border-radius: 8px; padding: 10px; }
+.progress { height: 8px; background: var(--line); border-radius: 4px; margin: 6px 0; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--warn); }
+table.projects td { white-space: normal; vertical-align: top; }
+table.projects td.num { white-space: nowrap; }
+tr.blocked { opacity: .7; }

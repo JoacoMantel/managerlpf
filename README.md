@@ -7,7 +7,7 @@ Juego de manager de fútbol argentino con los 66 clubes de la **Liga Profesional
 - **Dos divisiones**: Liga Profesional (30 equipos) y Primera Nacional (36), con 2 ascensos y 2 descensos por temporada. Podés arrancar en cualquiera de las dos.
 - **Copa Argentina**: 64 equipos, eliminación directa, penales y premios por ronda.
 - **Sponsors**: elegí entre ofertas de sponsor de camiseta (fijo alto, premios por victoria o premio por objetivo) y vendé el nombre del estadio.
-- **Estadio**: precio de la entrada y ampliaciones de tribunas.
+- **Estadio**: cada estadio arranca con lo que tiene en la realidad, dividido en cuatro tribunas. Podés ampliar y techar cada tribuna, y mejorar palcos VIP, campo de juego, iluminación, accesos, tienda y museo. Muchas mejoras requieren tener otras construidas antes. Cada mejora cambia la recaudación, los ingresos de TV, las lesiones o la localía, y el dibujo del estadio se actualiza a medida que construís.
 - **Cuerpo técnico**: ayudante de campo, preparador físico, médico y jefe de scouting, con niveles del 1 al 5.
 - **Inferiores**: invertí en la cantera; cada temporada llega una camada de juveniles y elegís a quién subir.
 - **Tablas e historial**: posiciones, goleadores, asistencias, mejores promedios y campeones de cada temporada.

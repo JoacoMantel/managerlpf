@@ -81,8 +81,37 @@
   const staffHireFee = (lvl) => STAFF_WAGE[lvl] * 12;
   const ACADEMY_COST = [0, 0, 1200, 3000, 6500, 12000]; // inversión para llegar a cada nivel
   const ACADEMY_UPKEEP = [0, 4, 10, 20, 35, 55];
-  const STADIUM_SEAT_COST = 0.35; // k€ por butaca nueva
-  const STADIUM_BUILD_WEEKS = 6;
+  // ---------- Estadio (constantes) ----------
+  const MAX_CAPACITY = 100000;
+  const STANDS = {
+    oeste: { name: 'Platea Oeste', type: 'platea', share: 0.32, step: 4000 },
+    este: { name: 'Platea Este', type: 'platea', share: 0.28, step: 4000 },
+    norte: { name: 'Cabecera Norte', type: 'cabecera', share: 0.2, step: 3000 },
+    sur: { name: 'Cabecera Sur', type: 'cabecera', share: 0.2, step: 3000 },
+  };
+  const STAND_MAX_LEVEL = 6;
+  // Cada mejora tiene niveles; "req" devuelve el motivo por el que todavía no se puede hacer (o null).
+  const roofs = (st) => Object.values(st.stands).filter((s) => s.roof).length;
+  const FACILITIES = {
+    palcos: { name: 'Palcos VIP', max: 3, labels: ['Sin palcos', 'Palcos', 'Palcos premium', 'Sector VIP completo'], cost: [0, 1500, 3500, 7000], weeks: [0, 8, 10, 12],
+      desc: 'Ingresos extra en cada partido de local.',
+      req: (st, l) => (l === 1 && !st.stands.oeste.roof ? 'Requiere techar la Platea Oeste' : l === 2 && st.stands.oeste.level < 3 ? 'Requiere la Platea Oeste en nivel 3' : l === 3 && !(st.stands.oeste.roof && st.stands.este.roof) ? 'Requiere las dos plateas techadas' : null) },
+    cesped: { name: 'Campo de juego', max: 3, labels: ['', 'Césped natural', 'Césped mejorado', 'Césped híbrido'], cost: [0, 0, 800, 2500], weeks: [0, 0, 4, 6],
+      desc: 'Menos lesiones en los partidos de local.',
+      req: (st, l) => (l === 3 && st.facilities.iluminacion < 2 ? 'Requiere iluminación LED (para las lámparas de crecimiento)' : null) },
+    iluminacion: { name: 'Iluminación', max: 3, labels: ['', 'Básica', 'LED', 'LED para transmisión'], cost: [0, 0, 1200, 3000], weeks: [0, 0, 5, 7],
+      desc: 'Partidos nocturnos televisados: más ingresos por TV.',
+      req: (st, l) => (l === 3 && roofs(st) < 2 ? 'Requiere al menos 2 tribunas techadas' : null) },
+    accesos: { name: 'Accesos y estacionamiento', max: 3, labels: ['Básicos', 'Mejorados', 'Modernos', 'Estacionamiento propio'], cost: [0, 600, 1500, 3000], weeks: [0, 4, 6, 8],
+      desc: 'Va más gente a la cancha.', req: () => null },
+    tienda: { name: 'Tienda oficial', max: 3, labels: ['Sin tienda', 'Local chico', 'Tienda grande', 'Megastore'], cost: [0, 500, 1500, 4000], weeks: [0, 3, 5, 7],
+      desc: 'Ingresos semanales por venta de camisetas y merchandising.',
+      req: (st, l) => (l >= 2 && st.facilities.accesos < 1 ? 'Requiere mejorar los accesos' : null) },
+    museo: { name: 'Museo del club', max: 1, labels: ['Sin museo', 'Museo'], cost: [0, 2000], weeks: [0, 10],
+      desc: 'Ingresos semanales y más prestigio (reputación) cada temporada.',
+      req: (st) => (st.facilities.tienda < 2 ? 'Requiere una tienda grande' : null) },
+  };
+  const PALCOS_INCOME = [0, 40, 110, 240]; // por partido de local, para un club de reputación 70
 
   // ---------- Sponsors ----------
   const BRANDS = ['Pampa Seguros', 'Banco del Litoral', 'Cervecería Andina', 'Yerba Tres Ríos', 'Aerolíneas Patagonia', 'Telefónica Sur', 'Lácteos La Serena', 'Petrolera Austral', 'Supermercados Del Plata', 'Autos Cóndor', 'Mate Cocido Rex', 'BilleteraYa', 'Constructora Río Bravo', 'Vinos Altamira', 'TodoFútbol Apuestas', 'Neumáticos Ruta 40', 'Hotel Cumbres', 'Gaseosas Nevada', 'Energía Litoral', 'FinanZas Fintech'];
@@ -165,12 +194,12 @@
         id: c.id, rep: c.rep, budget: Math.round(squadValue * 0.08 + c.rep * 25),
         formation: c.id === myClubId ? '4-3-3' : pick(['4-3-3', '4-4-2', '4-2-3-1', '4-4-2 rombo', '4-1-4-1']),
         mentality: 'equilibrada', lineup: [], ticketPrice: Math.round(3 + c.rep / 12), season: { income: 0, expense: 0 },
-        capacity: c.capacity, construction: null, stadiumSponsor: null, sponsor: null,
+        capacity: c.capacity, stadiumSponsor: null, sponsor: null,
         staff: { entrenador: lvl, preparador: lvl, medico: lvl, ojeador: lvl }, academy: Math.max(1, lvl - 1),
       };
       if (c.id !== myClubId) S.clubs[c.id].sponsor = makeSponsorOffer(c.id, 'seguro');
     }
-    for (const id of Object.keys(S.clubs)) autoLineup(id);
+    for (const id of Object.keys(S.clubs)) { ensureStadium(id); autoLineup(id); }
     setupSeason();
     S.sponsorOffers = sponsorOffersFor(myClubId);
     addNews(`¡Bienvenido a ${clubData(myClubId).name}! La directiva espera ${objectiveText(myClubId)}.`, true);
@@ -181,7 +210,7 @@
 
   G.state = () => S;
   G.save = function () { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { console.warn('No se pudo guardar', e); } };
-  G.load = function () { try { const t = localStorage.getItem(SAVE_KEY); if (t) { const o = JSON.parse(t); if (o.version === SAVE_VERSION) { S = o; return true; } } } catch (e) { console.warn(e); } return false; };
+  G.load = function () { try { const t = localStorage.getItem(SAVE_KEY); if (t) { const o = JSON.parse(t); if (o.version === SAVE_VERSION) { S = o; migrate(); return true; } } } catch (e) { console.warn(e); } return false; };
   G.hasSave = () => { try { const t = localStorage.getItem(SAVE_KEY); return !!t && JSON.parse(t).version === SAVE_VERSION; } catch (e) { return false; } };
   G.hasOldSave = () => !!localStorage.getItem('manager-lpf-save-v1');
   G.deleteSave = () => { localStorage.removeItem(SAVE_KEY); S = null; };
@@ -190,7 +219,7 @@
     const obj = JSON.parse(text);
     if (!obj || !obj.players || !obj.clubs) throw new Error('Archivo inválido');
     if (obj.version !== SAVE_VERSION) throw new Error('La partida es de una versión anterior del juego');
-    S = obj; G.save();
+    S = obj; migrate(); G.save();
   };
 
   G.squad = (clubId) => Object.values(S.players).filter((p) => p.club === clubId);
@@ -366,7 +395,7 @@
   // ---------- Simulación ----------
   function simulateMatch(m, opts = {}) {
     const H = teamStrength(m.h), A = teamStrength(m.a);
-    const homeAdv = opts.neutral ? 1.0 : 1.12;
+    const homeAdv = opts.neutral ? 1.0 : 1.12 * G.atmosphere(m.h);
     let lh = 1.12 * Math.exp((H.att - A.def) / 12) * homeAdv * (1 + (H.mid - A.mid) / 120);
     let la = 0.92 * Math.exp((A.att - H.def) / 12) * (opts.neutral ? 1.12 : 1) * (1 + (A.mid - H.mid) / 120);
     lh = clamp(lh, 0.15, 4.5); la = clamp(la, 0.15, 4.5);
@@ -392,7 +421,8 @@
         if (Math.random() < 0.075) events.push({ min: randInt(5, 90), type: 'yellow', club: clubId, player: id });
         else if (Math.random() < 0.007) events.push({ min: randInt(10, 90), type: 'red', club: clubId, player: id });
       }
-      if (Math.random() < 0.09 * (1.25 - 0.1 * med)) events.push({ min: randInt(3, 88), type: 'injury', club: clubId, player: pick(lineup), weeks: Math.max(1, randInt(1, 6) - Math.floor(med / 2)) });
+      const pitch = opts.neutral ? 1 : [1, 1.1, 1, 0.82][ensureStadium(m.h).facilities.cesped];
+      if (Math.random() < 0.09 * (1.25 - 0.1 * med) * pitch) events.push({ min: randInt(3, 88), type: 'injury', club: clubId, player: pick(lineup), weeks: Math.max(1, randInt(1, 6) - Math.floor(med / 2)) });
     }
     events.sort((x, y) => x.min - y.min);
     const sentOff = {};
@@ -453,7 +483,7 @@
   }
 
   // ---------- Finanzas ----------
-  G.tvIncome = (clubId) => { const c = S.clubs[clubId]; const rep = c.rep; const base = G.divisionOf(clubId) === 1 ? Math.round(45 + rep * rep * 0.055) : Math.round(20 + rep * rep * 0.022); return base + (c.parachute || 0); };
+  G.tvIncome = (clubId) => { const c = S.clubs[clubId]; const rep = c.rep; const base = G.divisionOf(clubId) === 1 ? Math.round(45 + rep * rep * 0.055) : Math.round(20 + rep * rep * 0.022); const ilum = c.stadium ? c.stadium.facilities.iluminacion : 1; return Math.round(base * (1 + 0.04 * (ilum - 1))) + (c.parachute || 0); };
   G.staffWages = (clubId) => Object.values(S.clubs[clubId].staff).reduce((s, l) => s + STAFF_WAGE[l], 0);
   G.wageBill = (clubId) => G.squad(clubId).reduce((s, p) => s + p.wage, 0);
   function expectedTicket(c) { return 3 + c.rep / 12; }
@@ -464,10 +494,14 @@
     let demand = 0.4 + club.rep / 220 + (12 - pos) / 80 + big - (club.ticketPrice - expectedTicket(club)) * 0.03;
     if (club.stadiumSponsor) demand -= 0.04;
     if (G.divisionOf(clubId) === 2) demand -= 0.08;
+    const st = ensureStadium(clubId);
+    demand += st.facilities.accesos * 0.03 + roofs(st) * 0.012;
     demand = clamp(demand, 0.12, 1);
     const attendance = Math.round(club.capacity * demand);
-    m.attendance = attendance;
-    return Math.round(attendance * club.ticketPrice / 1000);
+    m.attendance = attendance; st.lastFill = demand;
+    const palcos = Math.round(PALCOS_INCOME[st.facilities.palcos] * club.rep / 70);
+    m.palcos = palcos;
+    return Math.round(attendance * club.ticketPrice / 1000) + palcos;
   }
 
   function weeklyFinances(weekMatches) {
@@ -484,10 +518,11 @@
         if (myM && G.winnerOf(myM.m) === id) bonus += club.sponsor.winBonus;
       }
       if (club.stadiumSponsor) sponsor += club.stadiumSponsor.perWeek;
-      const income = tv + gate + sponsor + bonus, expense = wages + staff;
+      const merch = G.merchIncome(id);
+      const income = tv + gate + sponsor + bonus + merch, expense = wages + staff;
       club.budget = Math.round(club.budget + income - expense);
       club.season.income += income; club.season.expense += expense;
-      if (id === S.myClub) S.finance.push({ season: S.season, week: S.week + 1, tv, gate, sponsor: sponsor + bonus, wages, staff, balance: club.budget });
+      if (id === S.myClub) S.finance.push({ season: S.season, week: S.week + 1, tv, gate, sponsor: sponsor + bonus, merch, wages, staff, balance: club.budget });
     }
     if (S.finance.length > 250) S.finance.splice(0, S.finance.length - 250);
   }
@@ -550,13 +585,15 @@
 
   function updateConstruction() {
     for (const club of Object.values(S.clubs)) {
-      if (!club.construction) continue;
-      club.construction.weeksLeft--;
-      if (club.construction.weeksLeft <= 0) {
-        club.capacity += club.construction.seats;
-        if (club.id === S.myClub) addNews(`¡Terminó la ampliación del estadio! Nueva capacidad: ${club.capacity.toLocaleString('es-AR')}.`, true);
-        club.construction = null;
-      }
+      const st = club.stadium; if (!st || !st.work) continue;
+      st.work.weeksLeft--;
+      if (st.work.weeksLeft > 0) continue;
+      const w = st.work; st.work = null;
+      if (w.kind === 'ampliar') { const s = st.stands[w.key]; s.cap += w.seats; s.level++; }
+      else if (w.kind === 'techo') st.stands[w.key].roof = true;
+      else st.facilities[w.key] = w.level;
+      club.capacity = stadiumCapacity(st);
+      if (club.id === S.myClub) addNews(`🏗️ Obra terminada: ${w.title}.${w.kind === 'ampliar' ? ` Nueva capacidad: ${club.capacity.toLocaleString('es-AR')}.` : ''}`, true);
     }
   }
 
@@ -600,17 +637,73 @@
   G.stadiumName = (clubId) => { const c = S.clubs[clubId]; return c && c.stadiumSponsor ? c.stadiumSponsor.name : clubData(clubId).stadium; };
 
   // ---------- Estadio ----------
-  G.expansionOptions = function () {
-    const club = S.clubs[S.myClub];
-    return [2000, 5000, 10000].filter((n) => club.capacity + n <= 100000).map((seats) => ({ seats, cost: Math.round(seats * STADIUM_SEAT_COST * (club.capacity > 40000 ? 1.4 : 1)), weeks: STADIUM_BUILD_WEEKS + Math.round(seats / 2500) }));
+  const stadiumCapacity = (st) => Object.values(st.stands).reduce((s, x) => s + x.cap, 0);
+  function ensureStadium(clubId) {
+    const club = S.clubs[clubId];
+    if (club.stadium) return club.stadium;
+    const rep = club.rep; const total = club.capacity;
+    const stands = {};
+    for (const [k, info] of Object.entries(STANDS)) {
+      const cap = Math.round(total * info.share / 100) * 100;
+      stands[k] = { cap, level: clamp(Math.round(cap / (info.step * 1.6)), 1, 4), roof: false };
+    }
+    stands.oeste.roof = rep >= 60; stands.este.roof = rep >= 85;
+    if (rep >= 92) { stands.norte.roof = true; stands.sur.roof = true; }
+    stands.oeste.cap += total - stadiumCapacity({ stands });
+    club.stadium = {
+      stands, work: null, lastFill: 0.6,
+      facilities: {
+        palcos: rep >= 85 ? 2 : rep >= 65 ? 1 : 0, cesped: rep >= 70 ? 2 : 1, iluminacion: rep >= 60 ? 2 : 1,
+        accesos: rep >= 75 ? 2 : rep >= 50 ? 1 : 0, tienda: rep >= 80 ? 2 : rep >= 55 ? 1 : 0, museo: rep >= 90 ? 1 : 0,
+      },
+    };
+    if (club.stadium.facilities.palcos >= 1 && !stands.oeste.roof) club.stadium.facilities.palcos = 0;
+    club.capacity = stadiumCapacity(club.stadium);
+    return club.stadium;
+  }
+  G.ensureStadium = ensureStadium;
+  function migrate() {
+    for (const [id, club] of Object.entries(S.clubs)) {
+      const old = club.construction;
+      ensureStadium(id);
+      if (old) { club.stadium.stands.oeste.cap += old.seats; club.capacity = stadiumCapacity(club.stadium); }
+      delete club.construction;
+    }
+  }
+  const costScale = (clubId) => clamp(0.45 + S.clubs[clubId].rep / 110, 0.6, 1.35);
+  G.merchIncome = (clubId) => { const c = S.clubs[clubId]; const st = c.stadium; if (!st) return 0; return Math.round(st.facilities.tienda * (6 + c.rep * 0.35) + st.facilities.museo * (15 + c.rep * 0.25)); };
+  G.atmosphere = (clubId) => { const st = ensureStadium(clubId); return clamp(1 + (st.lastFill - 0.6) * 0.08 + roofs(st) * 0.008, 0.97, 1.06); };
+  G.roofs = roofs;
+  G.STANDS = STANDS; G.FACILITIES = FACILITIES; G.PALCOS_INCOME = PALCOS_INCOME; G.STAND_MAX_LEVEL = STAND_MAX_LEVEL; G.MAX_CAPACITY = MAX_CAPACITY;
+  G.stadiumProjects = function () {
+    const id = S.myClub; const st = ensureStadium(id); const sc = costScale(id); const total = stadiumCapacity(st);
+    const out = [];
+    for (const [k, info] of Object.entries(STANDS)) {
+      const s = st.stands[k];
+      if (s.level < STAND_MAX_LEVEL) {
+        const seats = info.step;
+        let blocked = total + seats > MAX_CAPACITY ? 'El estadio llegó a la capacidad máxima' : null;
+        if (!blocked && s.level >= 3 && !s.roof) blocked = 'Para crecer más, primero hay que techarla';
+        out.push({ id: 'ampliar:' + k, kind: 'ampliar', key: k, group: 'tribunas', title: `Ampliar ${info.name} (+${seats.toLocaleString('es-AR')} lugares)`, cost: Math.round(seats * 0.35 * (1 + s.level * 0.2) * sc), weeks: 6 + s.level * 2, seats, blocked });
+      }
+      if (!s.roof) out.push({ id: 'techo:' + k, kind: 'techo', key: k, group: 'tribunas', title: `Techar ${info.name}`, cost: Math.round((300 + s.cap * 0.09) * sc), weeks: 8, blocked: s.level < 2 ? 'La tribuna es muy chica: ampliala primero' : null });
+    }
+    for (const [k, f] of Object.entries(FACILITIES)) {
+      const cur = st.facilities[k]; if (cur >= f.max) continue;
+      const l = cur + 1;
+      out.push({ id: 'fac:' + k, kind: 'fac', key: k, level: l, group: 'instalaciones', title: `${f.name}: ${f.labels[l]}`, cost: Math.round(f.cost[l] * sc), weeks: f.weeks[l], blocked: f.req(st, l) });
+    }
+    return out;
   };
-  G.expandStadium = function (seats) {
-    const club = S.clubs[S.myClub];
-    if (club.construction) return { ok: false, msg: 'Ya hay una obra en curso.' };
-    const opt = G.expansionOptions().find((o) => o.seats === seats); if (!opt) return { ok: false, msg: 'Opción inválida.' };
-    if (club.budget < opt.cost) return { ok: false, msg: 'No te alcanza el presupuesto.' };
-    club.budget -= opt.cost; club.construction = { seats, weeksLeft: opt.weeks };
-    addNews(`Arrancó la obra para sumar ${seats.toLocaleString('es-AR')} butacas (${opt.weeks} semanas, ${G.money(opt.cost)}).`, true); G.save();
+  G.startProject = function (projId) {
+    const club = S.clubs[S.myClub]; const st = ensureStadium(S.myClub);
+    if (st.work) return { ok: false, msg: 'Ya hay una obra en curso. Esperá a que termine.' };
+    const p = G.stadiumProjects().find((x) => x.id === projId); if (!p) return { ok: false, msg: 'Esa obra ya no está disponible.' };
+    if (p.blocked) return { ok: false, msg: p.blocked + '.' };
+    if (club.budget < p.cost) return { ok: false, msg: 'No te alcanza el presupuesto.' };
+    club.budget -= p.cost;
+    st.work = { kind: p.kind, key: p.key, level: p.level, seats: p.seats, title: p.title, weeksLeft: p.weeks, weeksTotal: p.weeks };
+    addNews(`Arrancó la obra: ${p.title} (${p.weeks} semanas, ${G.money(p.cost)}).`, true); G.save();
     return { ok: true, msg: 'Obra iniciada.' };
   };
 
@@ -842,6 +935,7 @@
     // reputación
     t1.forEach((r, i) => { const c = S.clubs[r.id]; c.rep = clamp(c.rep + (i < 3 ? 2 : i < 8 ? 1 : i >= t1.length - 5 ? -1 : 0), 25, 99); });
     t2.forEach((r, i) => { const c = S.clubs[r.id]; c.rep = clamp(c.rep + (i < 2 ? 3 : i >= t2.length - 6 ? -1 : 0), 20, 99); });
+    for (const c of Object.values(S.clubs)) if (c.stadium && c.stadium.facilities.museo) c.rep = clamp(c.rep + 1, 20, 99);
     if (sum.cupChamp) S.clubs[sum.cupChamp].rep = clamp(S.clubs[sum.cupChamp].rep + 2, 20, 99);
     S.titles.push({ season: S.season, champ1: sum.champ1, champ2: sum.champ2, cup: sum.cupChamp, myDiv: sum.myDiv, myPos: sum.myPos });
     // ascensos y descensos
