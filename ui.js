@@ -12,6 +12,7 @@
   // ---------- Helpers ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const S = () => G.state();
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   function textOn(hex) { const n = parseInt(hex.slice(1), 16); const l = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000; return l > 150 ? '#111' : '#fff'; }
   function crest(clubId, size = '') {
     const c = G.clubData(clubId); if (!c) return '';
@@ -420,18 +421,72 @@
         <p class="muted small">Va un poco menos de gente a la cancha y el plantel pierde algo de moral.</p><button class="btn" data-action="stadium-sponsor">Aceptar nombre comercial</button>` : '';
     return `<div class="card" style="margin-bottom:16px"><h2>Sponsor de camiseta</h2>${shirt}</div><div class="card"><h2>Nombre del estadio</h2>${stadium}</div>`;
   }
+  function stadiumSvg(clubId) {
+    const st = G.ensureStadium(clubId); const cd = G.clubData(clubId); const f = st.facilities;
+    const W = 460, H = 360, px = 150, py = 120, pw = 160, ph = 120; // cancha
+    const th = (cap) => Math.round(clamp(16 + cap / 700, 16, 62)); // grosor según capacidad
+    const s = st.stands; const tN = th(s.norte.cap), tS = th(s.sur.cap), tO = th(s.oeste.cap), tE = th(s.este.cap);
+    const gap = 6; const color = cd.colors[0] === '#ffffff' ? cd.colors[1] : cd.colors[0];
+    const work = st.work;
+    const standRect = (key, x, y, w, h, label, lx, ly, vertical) => {
+      const d = s[key]; const building = work && work.key === key && work.kind !== 'fac';
+      return `<g class="stand"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${color}" fill-opacity="${0.35 + d.level * 0.1}" stroke="${building ? 'var(--warn)' : '#ffffff55'}" stroke-width="${building ? 3 : 1}" ${building ? 'stroke-dasharray="6 4"' : ''}/>
+        ${d.roof ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="url(#roof)"/>` : ''}
+        ${vertical ? `<text transform="translate(${x + w / 2 - 2} ${y + h / 2}) rotate(-90)" text-anchor="middle" class="svg-label">${label}</text>
+        <text transform="translate(${x + w / 2 + 10} ${y + h / 2}) rotate(-90)" text-anchor="middle" class="svg-sub svg-on">${d.cap.toLocaleString('es-AR')}</text>`
+        : `<text x="${lx}" y="${ly}" text-anchor="middle" class="svg-label">${label}</text>
+        <text x="${lx}" y="${ly + 13}" text-anchor="middle" class="svg-sub">${d.cap.toLocaleString('es-AR')}${d.roof ? ' · techada' : ''}</text>`}</g>`;
+    };
+    const lights = [[px - tO - gap - 12, py - tN - gap - 12], [px + pw + tE + gap + 12, py - tN - gap - 12], [px - tO - gap - 12, py + ph + tS + gap + 12], [px + pw + tE + gap + 12, py + ph + tS + gap + 12]];
+    return `<svg viewBox="0 0 ${W} ${H}" class="stadium-svg" role="img" aria-label="Plano del estadio">
+      <defs><pattern id="roof" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#ffffff" stroke-opacity=".28" stroke-width="3"/></pattern>
+        <pattern id="grass" width="20" height="${ph}" patternUnits="userSpaceOnUse"><rect width="10" height="${ph}" fill="${f.cesped >= 3 ? '#21804a' : f.cesped === 2 ? '#1f7041' : '#2a6a38'}"/><rect x="10" width="10" height="${ph}" fill="${f.cesped >= 3 ? '#1d7443' : f.cesped === 2 ? '#1b633a' : '#255f32'}"/></pattern></defs>
+      ${f.accesos >= 3 ? `<rect x="8" y="8" width="70" height="40" rx="4" fill="#2a3541"/><text x="43" y="32" text-anchor="middle" class="svg-sub">🅿 Estacionamiento</text>` : ''}
+      ${f.tienda ? `<rect x="${W - 92}" y="8" width="84" height="30" rx="4" fill="#2a3541"/><text x="${W - 50}" y="27" text-anchor="middle" class="svg-sub">🛍 ${esc(G.FACILITIES.tienda.labels[f.tienda])}</text>` : ''}
+      ${f.museo ? `<rect x="${W - 92}" y="${H - 38}" width="84" height="30" rx="4" fill="#2a3541"/><text x="${W - 50}" y="${H - 19}" text-anchor="middle" class="svg-sub">🏛 Museo</text>` : ''}
+      ${standRect('norte', px, py - tN - gap, pw, tN, 'Cabecera Norte', px + pw / 2, py - tN - gap - 18)}
+      ${standRect('sur', px, py + ph + gap, pw, tS, 'Cabecera Sur', px + pw / 2, py + ph + gap + tS + 14)}
+      ${standRect('oeste', px - tO - gap, py - 10, tO, ph + 20, 'Platea Oeste', 0, 0, true)}
+      ${standRect('este', px + pw + gap, py - 10, tE, ph + 20, 'Platea Este', 0, 0, true)}
+      ${f.palcos ? `<rect x="${px - gap - 5}" y="${py + ph / 2 - 10 - f.palcos * 6}" width="5" height="${20 + f.palcos * 12}" fill="#f2b33d"><title>Palcos VIP</title></rect>` : ''}
+      <rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="url(#grass)" stroke="#ffffffaa"/>
+      <line x1="${px + pw / 2}" y1="${py}" x2="${px + pw / 2}" y2="${py + ph}" stroke="#ffffffaa"/><circle cx="${px + pw / 2}" cy="${py + ph / 2}" r="14" fill="none" stroke="#ffffffaa"/>
+      <rect x="${px}" y="${py + ph / 2 - 22}" width="20" height="44" fill="none" stroke="#ffffffaa"/><rect x="${px + pw - 20}" y="${py + ph / 2 - 22}" width="20" height="44" fill="none" stroke="#ffffffaa"/>
+      ${lights.map(([x, y]) => `<g>${Array.from({ length: f.iluminacion }, (_, i) => `<circle cx="${x + (i - (f.iluminacion - 1) / 2) * 7}" cy="${y}" r="3" fill="${f.iluminacion >= 2 ? '#fff6b0' : '#c9b77a'}"/>`).join('')}</g>`).join('')}
+    </svg>`;
+  }
   function clubStadium() {
-    const s = S(); const club = s.clubs[s.myClub]; const cd = G.clubData(s.myClub);
-    const opts = G.expansionOptions();
-    const lastGates = s.finance.filter((f) => f.gate > 0).slice(-5);
-    return `<div class="grid two"><div class="card"><h2>${esc(G.stadiumName(s.myClub))}</h2>
-        <dl class="kv"><dt>Nombre original</dt><dd>${esc(cd.stadium)}</dd><dt>Ciudad</dt><dd>${esc(cd.city)}</dd><dt>Capacidad</dt><dd>${club.capacity.toLocaleString('es-AR')}</dd>
-        <dt>Precio de la entrada</dt><dd>€${club.ticketPrice}</dd>${lastGates.length ? `<dt>Recaudación promedio</dt><dd>${G.money(lastGates.reduce((a, f) => a + f.gate, 0) / lastGates.length)}</dd>` : ''}</dl>
+    const s = S(); const club = s.clubs[s.myClub]; const cd = G.clubData(s.myClub); const st = G.ensureStadium(s.myClub); const f = st.facilities;
+    const projects = G.stadiumProjects();
+    const lastGates = s.finance.filter((x) => x.gate > 0).slice(-5);
+    const avgGate = lastGates.length ? lastGates.reduce((a, x) => a + x.gate, 0) / lastGates.length : 0;
+    const fac = Object.entries(G.FACILITIES).map(([k, d]) => `<tr><td>${d.name}</td><td><b>${esc(d.labels[f[k]] || '—')}</b></td><td class="stars">${'★'.repeat(f[k])}${'☆'.repeat(d.max - f[k])}</td></tr>`).join('');
+    const projRow = (p) => `<tr class="${p.blocked ? 'blocked' : ''}"><td><b>${esc(p.title)}</b>${p.kind === 'fac' ? `<div class="muted small">${esc(G.FACILITIES[p.key].desc)}</div>` : ''}${p.blocked ? `<div class="small" style="color:var(--warn)">🔒 ${esc(p.blocked)}</div>` : ''}</td>
+      <td class="num">${G.money(p.cost)}</td><td class="num muted">${p.weeks} sem.</td>
+      <td>${p.blocked || st.work ? '' : `<button class="btn sm ${club.budget >= p.cost ? 'primary' : ''}" data-action="project" data-id="${p.id}">Construir</button>`}</td></tr>`;
+    const group = (g) => projects.filter((p) => p.group === g).sort((a, b) => !!a.blocked - !!b.blocked).map(projRow).join('');
+    return `<div class="grid two">
+      <div class="card"><div class="row between"><h2 style="margin:0">${esc(G.stadiumName(s.myClub))}</h2><span class="muted small">${esc(cd.city)}</span></div>
+        ${stadiumSvg(s.myClub)}
+        ${st.work ? `<div class="work"><b>🏗️ ${esc(st.work.title)}</b><div class="progress"><i style="width:${Math.round((1 - st.work.weeksLeft / st.work.weeksTotal) * 100)}%"></i></div><span class="muted small">Faltan ${st.work.weeksLeft} semana(s)</span></div>` : '<p class="muted small">No hay obras en curso. Se puede hacer una obra por vez.</p>'}
+      </div>
+      <div class="card"><h3>Resumen</h3>
+        <dl class="kv"><dt>Capacidad</dt><dd><b>${club.capacity.toLocaleString('es-AR')}</b> <span class="muted small">(máximo ${G.MAX_CAPACITY.toLocaleString('es-AR')})</span></dd>
+        <dt>Tribunas techadas</dt><dd>${G.roofs(st)} de 4</dd>
+        <dt>Ocupación del último partido</dt><dd>${Math.round(st.lastFill * 100)}%</dd>
+        <dt>Factor localía</dt><dd>${((G.atmosphere(s.myClub) - 1) * 100).toFixed(1)}% <span class="muted small">(lleno y techos ayudan)</span></dd>
+        ${avgGate ? `<dt>Recaudación promedio</dt><dd>${G.money(avgGate)} por partido</dd>` : ''}
+        <dt>Palcos por partido</dt><dd>${G.money(Math.round(G.PALCOS_INCOME[f.palcos] * club.rep / 70))}</dd>
+        <dt>Tienda y museo</dt><dd>${G.money(G.merchIncome(s.myClub))} por semana</dd></dl>
+        <table style="margin-top:10px"><tbody>${fac}</tbody></table>
         <div class="row" style="margin-top:12px"><label>Precio de la entrada (€): <input id="ticket" type="number" min="1" max="60" value="${club.ticketPrice}" style="width:80px"></label><button class="btn sm" data-action="set-ticket">Guardar</button></div>
         <p class="muted small">Entradas más caras recaudan más por persona, pero va menos gente.</p></div>
-      <div class="card"><h2>Ampliación</h2>
-        ${club.construction ? `<p>🏗️ Obra en curso: +${club.construction.seats.toLocaleString('es-AR')} butacas, faltan ${club.construction.weeksLeft} semana(s).</p>` : opts.length ? `<table><tbody>${opts.map((o) => `<tr><td>+${o.seats.toLocaleString('es-AR')} butacas</td><td class="num">${G.money(o.cost)}</td><td class="num muted">${o.weeks} semanas</td><td><button class="btn sm" data-action="expand" data-seats="${o.seats}">Construir</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">El estadio ya está en su capacidad máxima.</p>'}
-        <p class="muted small">Conviene ampliar si el estadio se llena seguido.</p></div></div>`;
+      <div class="card"><h3>Tribunas</h3><p class="muted small">Cada ampliación suma lugares. Para pasar del nivel 3, la tribuna tiene que estar techada.</p>
+        <div class="table-wrap"><table><tbody>${Object.entries(G.STANDS).map(([k, d]) => `<tr><td>${d.name}</td><td class="num">${st.stands[k].cap.toLocaleString('es-AR')}</td><td>Nivel ${st.stands[k].level}/${G.STAND_MAX_LEVEL}</td><td>${st.stands[k].roof ? '☂️ Techada' : '<span class="muted">Sin techo</span>'}</td></tr>`).join('')}</tbody></table></div>
+        <div class="table-wrap" style="margin-top:10px"><table class="projects"><tbody>${group('tribunas') || '<tr><td class="muted">No hay más obras posibles en las tribunas.</td></tr>'}</tbody></table></div></div>
+      <div class="card"><h3>Instalaciones</h3><p class="muted small">Algunas mejoras necesitan que antes construyas otras (🔒).</p>
+        <div class="table-wrap"><table class="projects"><tbody>${group('instalaciones') || '<tr><td class="muted">Todas las instalaciones están al máximo.</td></tr>'}</tbody></table></div></div>
+    </div>`;
   }
   function clubStaff() {
     const s = S(); const club = s.clubs[s.myClub];
@@ -459,7 +514,7 @@
     const s = S(); const club = s.clubs[s.myClub];
     const wages = G.wageBill(s.myClub);
     const hist = s.finance.filter((f) => f.season === s.season);
-    const maxAbs = Math.max(1, ...hist.map((f) => Math.abs(f.tv + f.gate + f.sponsor - f.wages - f.staff)));
+    const maxAbs = Math.max(1, ...hist.map((f) => Math.abs(f.tv + f.gate + f.sponsor + (f.merch || 0) - f.wages - f.staff)));
     const sum = (k) => hist.reduce((a, f) => a + (f[k] || 0), 0);
     return `<div class="grid two">
       <div class="card"><h3>Resumen</h3>
@@ -467,11 +522,11 @@
         <dl class="kv"><dt>Sueldos de jugadores / semana</dt><dd>${G.money(wages)}</dd><dt>Cuerpo técnico e inferiores / semana</dt><dd>${G.money(G.staffWages(s.myClub) + G.ACADEMY_UPKEEP[club.academy])}</dd>
         <dt>TV / semana</dt><dd>${G.money(G.tvIncome(s.myClub))}</dd><dt>Sponsors / semana</dt><dd>${G.money((club.sponsor ? club.sponsor.perWeek : 0) + (club.stadiumSponsor ? club.stadiumSponsor.perWeek : 0))}</dd></dl></div>
       <div class="card"><h3>Temporada ${s.season}</h3>
-        <dl class="kv"><dt>TV</dt><dd>${G.money(sum('tv'))}</dd><dt>Entradas</dt><dd>${G.money(sum('gate'))}</dd><dt>Sponsors y premios</dt><dd>${G.money(sum('sponsor'))}</dd>
+        <dl class="kv"><dt>TV</dt><dd>${G.money(sum('tv'))}</dd><dt>Entradas y palcos</dt><dd>${G.money(sum('gate'))}</dd><dt>Tienda y museo</dt><dd>${G.money(sum('merch'))}</dd><dt>Sponsors y premios</dt><dd>${G.money(sum('sponsor'))}</dd>
         <dt>Sueldos</dt><dd>-${G.money(sum('wages'))}</dd><dt>Cuerpo técnico e inferiores</dt><dd>-${G.money(sum('staff'))}</dd></dl>
         <p class="muted small">Los premios de liga y de copa, los fichajes y las obras se cobran o pagan aparte.</p></div>
       <div class="card" style="grid-column:1/-1"><h3>Resultado por semana</h3>
-        ${hist.length ? `<div class="bars">${hist.map((f) => { const net = f.tv + f.gate + f.sponsor - f.wages - f.staff; return `<div class="${net < 0 ? 'neg' : ''}" style="height:${Math.abs(net) / maxAbs * 100}%" title="Semana ${f.week}: ${G.money(net)}"></div>`; }).join('')}</div>` : '<p class="muted">Todavía no se jugaron semanas.</p>'}</div>
+        ${hist.length ? `<div class="bars">${hist.map((f) => { const net = f.tv + f.gate + f.sponsor + (f.merch || 0) - f.wages - f.staff; return `<div class="${net < 0 ? 'neg' : ''}" style="height:${Math.abs(net) / maxAbs * 100}%" title="Semana ${f.week}: ${G.money(net)}"></div>`; }).join('')}</div>` : '<p class="muted">Todavía no se jugaron semanas.</p>'}</div>
     </div>`;
   }
 
@@ -483,6 +538,7 @@
       <select id="club-select">${[1, 2].map((d) => `<optgroup label="${G.divisionName(d)}">${s.divisions[d].map((c) => G.clubData(c)).sort((a, b) => a.name.localeCompare(b.name)).map((c) => `<option value="${c.id}" ${c.id === id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>
       <dl class="kv" style="margin:14px 0"><dt>Estadio</dt><dd>${esc(G.stadiumName(id))} (≈${club.capacity.toLocaleString('es-AR')})</dd><dt>Posición</dt><dd>${G.leagueRoundsPlayed(div) ? G.position(id) + 'º' : '–'}</dd>
       <dt>Formación</dt><dd>${esc(club.formation)}</dd><dt>Valor del plantel</dt><dd>${G.money(squad.reduce((a, p) => a + p.value, 0))}</dd><dt>Sponsor</dt><dd>${club.sponsor ? esc(club.sponsor.brand) : '—'}</dd><dt>Reputación</dt><dd class="stars">${stars(club.rep)}</dd></dl>
+      <details style="margin-bottom:12px"><summary class="muted" style="cursor:pointer">Ver el estadio</summary><div style="max-width:520px">${stadiumSvg(id)}</div></details>
       ${playersTable(squad, { market: id !== s.myClub })}</div>`;
   }
 
@@ -607,7 +663,7 @@
       case 'set-ticket': { const v = Math.round(+document.getElementById('ticket').value); if (v >= 1 && v <= 60) { s.clubs[s.myClub].ticketPrice = v; G.save(); toast('Precio actualizado.'); render(); } else toast('Elegí un precio entre 1 y 60.'); break; }
       case 'choose-sponsor': G.chooseSponsor(+el.dataset.i); toast('¡Sponsor firmado!'); render(); break;
       case 'stadium-sponsor': if (confirmInline(el, '¿Seguro? Dura 3 temporadas')) { G.acceptStadiumSponsor(); render(); } break;
-      case 'expand': res(G.expandStadium(+el.dataset.seats)); break;
+      case 'project': res(G.startProject(id)); break;
       case 'staff': res(G.setStaffLevel(el.dataset.role, +el.dataset.lvl)); break;
       case 'academy-up': res(G.upgradeAcademy()); break;
       case 'youth-promote': res(G.promoteYouth(id)); break;
